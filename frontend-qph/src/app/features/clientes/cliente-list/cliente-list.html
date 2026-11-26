@@ -1,0 +1,120 @@
+<main class="list-page">
+  <p-toast />
+  <p-confirmDialog />
+
+  <header class="page-header">
+    <div class="header-left">
+      <div class="header-icon" aria-hidden="true">
+        <i class="pi pi-users"></i>
+      </div>
+      <div class="header-text">
+        <h1>Clientes</h1>
+        <p>{{ totalRecords() }} cliente{{ totalRecords() !== 1 ? 's' : '' }} registrado{{ totalRecords() !== 1 ? 's' : '' }}</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <p-button
+        label="Productos"
+        icon="pi pi-box"
+        [outlined]="true"
+        severity="secondary"
+        (onClick)="goToProducts()"
+      />
+      <p-button
+        label="Nuevo cliente"
+        icon="pi pi-plus"
+        styleClass="new-btn"
+        (onClick)="goToCreate()"
+      />
+    </div>
+  </header>
+
+  <section class="table-card" aria-label="Listado de clientes">
+    <p-table
+      [value]="clientes()"
+      [loading]="loading()"
+      [paginator]="true"
+      [lazy]="true"
+      [lazyLoadOnInit]="true"
+      (onLazyLoad)="loadClientes($event)"
+      [first]="first()"
+      [rows]="rows()"
+      [totalRecords]="totalRecords()"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      [sortField]="sortField()"
+      [sortOrder]="sortOrder()"
+      styleClass="p-datatable-sm"
+      [tableStyle]="{ 'min-width': '58rem' }"
+      [rowHover]="true"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="id" style="width: 80px">ID <p-sortIcon field="id" /></th>
+          <th pSortableColumn="nombre">Nombre <p-sortIcon field="nombre" /></th>
+          <th pSortableColumn="email">Email <p-sortIcon field="email" /></th>
+          <th>Teléfono</th>
+          <th pSortableColumn="activo" style="width: 130px">Estado <p-sortIcon field="activo" /></th>
+          <th pSortableColumn="fechaRegistro">Fecha de registro <p-sortIcon field="fechaRegistro" /></th>
+          <th style="width: 120px; text-align: center">Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-cliente>
+        <tr>
+          <td><span class="id-badge">#{{ cliente.id }}</span></td>
+          <td><span class="cliente-name">{{ cliente.nombre }}</span></td>
+          <td><a class="email-link" [href]="'mailto:' + cliente.email">{{ cliente.email }}</a></td>
+          <td>{{ cliente.telefono || '-' }}</td>
+          <td>
+            <p-tag
+              [value]="getStatusLabel(cliente.activo)"
+              [severity]="getStatusSeverity(cliente.activo)"
+            />
+          </td>
+          <td>{{ cliente.fechaRegistro ? (cliente.fechaRegistro | date:'short') : '-' }}</td>
+          <td>
+            <div class="action-buttons">
+              <p-button
+                icon="pi pi-pencil"
+                [rounded]="true"
+                [text]="true"
+                severity="info"
+                pTooltip="Editar"
+                tooltipPosition="top"
+                [ariaLabel]="'Editar cliente ' + cliente.nombre"
+                (onClick)="goToEdit(cliente.id)"
+              />
+              <p-button
+                icon="pi pi-trash"
+                [rounded]="true"
+                [text]="true"
+                severity="danger"
+                pTooltip="Eliminar"
+                tooltipPosition="top"
+                [ariaLabel]="'Eliminar cliente ' + cliente.nombre"
+                (onClick)="confirmDelete(cliente)"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <i class="pi pi-inbox" aria-hidden="true"></i>
+              <span>No hay clientes registrados</span>
+              <p-button
+                label="Registrar primer cliente"
+                icon="pi pi-plus"
+                [text]="true"
+                (onClick)="goToCreate()"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</main>

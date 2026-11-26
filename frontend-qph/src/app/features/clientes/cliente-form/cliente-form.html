@@ -1,0 +1,107 @@
+<main class="form-page">
+  <p-toast />
+
+  <header class="form-header">
+    <p-button
+      icon="pi pi-arrow-left"
+      [text]="true"
+      severity="secondary"
+      ariaLabel="Volver al listado de clientes"
+      (onClick)="goBack()"
+    />
+    <div class="header-text">
+      <h1>{{ editingId() === null ? 'Nuevo cliente' : 'Editar cliente' }}</h1>
+      <p>{{ editingId() === null ? 'Completa los datos para registrar un cliente' : 'Actualiza los datos del cliente' }}</p>
+    </div>
+  </header>
+
+  <section class="form-container">
+    <div class="form-card">
+      @if (loading()) {
+        <div class="loading-state" role="status">
+          <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+          <span>Cargando cliente...</span>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="field-group">
+            <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+            <input
+              pInputText
+              id="nombre"
+              formControlName="nombre"
+              autocomplete="name"
+              required
+              [attr.aria-invalid]="form.controls.nombre.invalid && form.controls.nombre.touched"
+              [attr.aria-describedby]="form.controls.nombre.invalid && form.controls.nombre.touched ? 'nombre-error' : null"
+            />
+            @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+              <small class="field-error" id="nombre-error">
+                {{ form.controls.nombre.errors?.['required'] ? 'El nombre es obligatorio' : 'El nombre debe tener al menos 3 caracteres' }}
+              </small>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              required
+              [attr.aria-invalid]="form.controls.email.invalid && form.controls.email.touched"
+              [attr.aria-describedby]="form.controls.email.invalid && form.controls.email.touched ? 'email-error' : null"
+            />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <small class="field-error" id="email-error">
+                {{ form.controls.email.errors?.['required'] ? 'El email es obligatorio' : 'Ingresa un email con formato válido' }}
+              </small>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="telefono">Teléfono</label>
+            <input
+              pInputText
+              id="telefono"
+              type="tel"
+              formControlName="telefono"
+              autocomplete="tel"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="activo">Estado</label>
+            <select id="activo" formControlName="activo">
+              <option [ngValue]="true">Activo</option>
+              <option [ngValue]="false">Inactivo</option>
+              <option [ngValue]="null">Sin definir</option>
+            </select>
+          </div>
+
+          <p class="required-note">Los campos marcados con * son obligatorios.</p>
+
+          <div class="form-actions">
+            <p-button
+              label="Cancelar"
+              icon="pi pi-times"
+              severity="secondary"
+              [outlined]="true"
+              type="button"
+              (onClick)="goBack()"
+            />
+            <p-button
+              [label]="editingId() === null ? 'Crear cliente' : 'Guardar cambios'"
+              [icon]="editingId() === null ? 'pi pi-plus' : 'pi pi-check'"
+              type="submit"
+              [loading]="submitting()"
+              [disabled]="form.invalid || submitting()"
+            />
+          </div>
+        </form>
+      }
+    </div>
+  </section>
+</main>

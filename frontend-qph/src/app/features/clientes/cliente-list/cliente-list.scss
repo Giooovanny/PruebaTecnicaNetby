@@ -1,0 +1,145 @@
+$ink: #1a1e24;
+$ink-soft: #22272f;
+$ink-mid: #2a3040;
+$gold: #c9a96e;
+$gold-dim: rgba(201, 169, 110, 0.13);
+$cream: #f5f0e8;
+$muted: #9aa0b0;
+
+.list-page {
+  min-height: 100vh;
+  padding: 2.5rem 3rem;
+  color: $cream;
+  background: $ink;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid $gold-dim;
+}
+
+.header-left,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid $gold;
+  color: $gold;
+}
+
+.header-text h1 {
+  margin: 0;
+  color: $cream;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+}
+
+.header-text p {
+  margin: 0.25rem 0 0;
+  color: $muted;
+  font-size: 0.8rem;
+}
+
+:host ::ng-deep .new-btn {
+  border-color: $gold;
+  background: $gold;
+  color: $ink;
+}
+
+.table-card {
+  overflow: hidden;
+  border: 1px solid $gold-dim;
+  border-radius: 6px;
+  background: $ink-soft;
+}
+
+:host ::ng-deep .p-datatable {
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+
+  .p-datatable-thead > tr > th {
+    border-color: $gold-dim;
+    background: $ink-mid;
+    color: $muted;
+  }
+
+  .p-datatable-tbody > tr {
+    background: transparent;
+    color: $cream;
+
+    > td {
+      border-color: $gold-dim;
+    }
+  }
+
+  .p-paginator {
+    border-color: $gold-dim;
+    background: $ink-mid;
+  }
+}
+
+.id-badge {
+  color: $muted;
+  font-size: 0.75rem;
+}
+
+.cliente-name {
+  font-weight: 500;
+}
+
+.email-link {
+  color: $gold;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  color: $muted;
+
+  > i {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .list-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
